@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rogério Ribeiro | Brisasol Turismo</title>
     
     <!-- Meta Tags para SEO e Redes Sociais (OG Tags) -->
-    <title>Rogério Ribeiro Pereira | ABAV Bahia</title>
-    <meta name="description" content="Presidente da ABAV Bahia. Cartão virtual oficial de Rogério Ribeiro Pereira para contatos institucionais e trade turístico.">
-    <meta property="og:title" content="Rogério Ribeiro Pereira | ABAV Bahia">
-    <meta property="og:description" content="Presidente da ABAV Bahia. Contatos e atuação institucional no trade turístico.">
-    <meta property="og:image" content="https://placehold.co/400x400/00539C/ffffff?text=ABAV">
+    <meta name="description" content="Cartão virtual oficial de Rogério Ribeiro. Especialistas em turismo emissivo, receptivo, religioso e corporativo na Bahia.">
+    <meta property="og:title" content="Rogério Ribeiro | Brisasol Turismo">
+    <meta property="og:description" content="Transformando sonhos em roteiros inesquecíveis há mais de 30 anos.">
+    <meta property="og:image" content="https://placehold.co/800x450/0d64a2/ffffff?text=Brisasol">
     <meta property="og:type" content="profile">
-    <meta name="keywords" content="ABAV Bahia, Rogério Ribeiro, Turismo, Agências de Viagens, Trade Turístico, Salvador">
+    <meta name="keywords" content="Brisasol Turismo, Rogério Ribeiro, Agência de Viagens Salvador, Turismo Religioso, Excursões, Receptivo Bahia">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,24 +20,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     
-    <!-- Bibliotecas JS (Efeito 3D e QRCode) -->
+    <!-- Vanilla Tilt e QRCode -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-    <!-- Tailwind Config -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            blue: '#00539C', 
-                            orange: '#F37021', 
-                            navy: '#061a30',
-                            silver: '#D1D5DB',
-                            dark: '#030e1a'
+                            yellow: '#eba717', /* Amarelo Brisasol */
+                            blue: '#0d64a2',   /* Azul Brisasol */
+                            dark: '#1e293b',   /* Textos Principais (Quase Preto) */
+                            gray: '#475569',   /* Textos Secundários (Cinza Escuro) */
+                            light: '#ffffff'   /* Branco puro para o cartão */
                         }
                     },
                     fontFamily: {
@@ -50,54 +49,70 @@
     </script>
     
     <style>
-        /* CSS Personalizado & Efeitos */
         body {
-            background-color: #030e1a;
-            background-image: radial-gradient(circle at 50% 0%, #00539C 0%, transparent 70%), 
-                              url('https://www.transparenttextures.com/patterns/stardust.png');
-            color: #F8FAFC;
+            background-color: #f1f5f9;
+            /* Fundo com Imagem + Cobertura Amarela com Opacidade (0.35) para visualização clara */
+            background-image: linear-gradient(rgba(235, 167, 23, 0.35), rgba(235, 167, 23, 0.35)), 
+                              url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b; 
             overflow-x: hidden;
             font-family: 'Inter', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* O Efeito Glassmorphism (Vidro Fosco) */
+        /* Cartão Efeito Liquid Glass (Vidro Leitoso Branco) */
         .glass-card {
-            background: rgba(6, 26, 48, 0.5);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.65); /* Branco translúcido para o efeito vidro */
+            backdrop-filter: blur(24px) grayscale(100%) brightness(1.2); /* O grayscale anula o amarelo do fundo apenas atrás do cartão */
+            -webkit-backdrop-filter: blur(24px) grayscale(100%) brightness(1.2);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 30px 60px -10px rgba(13, 100, 162, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.8);
             transition: height 0.3s ease;
         }
 
-        /* Botões do Grid (Vidro) */
+        /* Botões do Grid (Estilo Vidro Acrílico Claro) */
         .glass-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.05);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
         }
         .glass-btn:hover, .glass-btn:active {
-            background: rgba(243, 112, 33, 0.15);
-            border-color: rgba(243, 112, 33, 0.4);
+            background: rgba(255, 255, 255, 0.95); 
+            border-color: #eba717; /* Borda amarela */
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px -5px rgba(243, 112, 33, 0.2);
+            box-shadow: 0 8px 15px -3px rgba(235, 167, 23, 0.3);
         }
 
-        /* Botão Destaque Limpo (Sem Pulso) */
+        /* Botão Destaque Azul Brisasol */
         .primary-btn {
-            background: linear-gradient(135deg, #00539C 0%, #003a6d 100%);
-            box-shadow: 0 4px 15px rgba(0, 83, 156, 0.3);
+            background: #0d64a2;
+            box-shadow: 0 4px 15px rgba(13, 100, 162, 0.3);
             transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.1);
             position: relative;
         }
         .primary-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 83, 156, 0.5);
-            background: linear-gradient(135deg, #0066c0 0%, #004b8d 100%);
+            box-shadow: 0 8px 25px rgba(13, 100, 162, 0.4);
+            background: #0a4f82;
         }
+
+        /* Abas no Tema Claro */
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active {
+            background-color: #0d64a2; /* Aba ativa em Azul */
+            color: white;
+            border-color: #0d64a2;
+            box-shadow: 0 4px 10px rgba(13, 100, 162, 0.2);
+        }
+        .tab-content { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .tab-content.active { display: block; opacity: 1; }
 
         /* Animações de Entrada */
         .fade-in-up {
@@ -105,499 +120,441 @@
             transform: translateY(20px);
             animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
 
-        /* Estilos do Menu de Abas */
-        .tab-btn { transition: all 0.3s ease; }
-        .tab-btn.active {
-            background-color: #F37021;
-            color: white;
-            border-color: #F37021;
-        }
-        .tab-content { display: none; opacity: 0; transition: opacity 0.4s ease; }
-        .tab-content.active { display: block; opacity: 1; }
-
-        /* Scrollbar suave */
+        /* Scrollbar clara */
         textarea::-webkit-scrollbar, .scroll-custom::-webkit-scrollbar { width: 6px; }
         textarea::-webkit-scrollbar-thumb, .scroll-custom::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.15);
             border-radius: 4px;
         }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4 relative">
 
-    <!-- Container Principal (Vanilla Tilt ativo via JS) -->
     <main id="card-container" class="w-full max-w-[420px] glass-card rounded-[2rem] p-8 flex flex-col relative z-10 fade-in-up" role="main">
         
         <!-- VISTA PRINCIPAL DO CARTÃO -->
         <div id="main-view" class="w-full flex flex-col items-center transition-opacity duration-300">
             
-            <!-- Ações Topo: Idiomas, QR e Share -->
             <div class="w-full flex justify-between items-start mb-4 fade-in-up delay-1">
                 <div class="flex gap-2" role="group" aria-label="Seleção de Idioma">
-                    <button onclick="changeLanguage('pt')" class="lang-btn active w-7 h-7 rounded bg-brand-orange text-white text-[10px] font-bold haptic-btn transition-colors hover:bg-orange-600" aria-label="Mudar para Português">PT</button>
-                    <button onclick="changeLanguage('en')" class="lang-btn w-7 h-7 rounded bg-white/10 text-brand-silver text-[10px] font-bold haptic-btn transition-colors hover:bg-white/30" aria-label="Mudar para Inglês">EN</button>
-                    <button onclick="changeLanguage('es')" class="lang-btn w-7 h-7 rounded bg-white/10 text-brand-silver text-[10px] font-bold haptic-btn transition-colors hover:bg-white/30" aria-label="Mudar para Espanhol">ES</button>
+                    <button onclick="changeLanguage('pt')" class="lang-btn active w-7 h-7 rounded bg-brand-blue text-white text-[10px] font-bold haptic-btn transition-colors hover:bg-blue-800">PT</button>
+                    <button onclick="changeLanguage('en')" class="lang-btn w-7 h-7 rounded bg-gray-100 border border-gray-200 text-brand-dark text-[10px] font-bold haptic-btn transition-colors hover:bg-gray-200">EN</button>
+                    <button onclick="changeLanguage('es')" class="lang-btn w-7 h-7 rounded bg-gray-100 border border-gray-200 text-brand-dark text-[10px] font-bold haptic-btn transition-colors hover:bg-gray-200">ES</button>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="openQR()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-orange transition-colors haptic-btn" aria-label="Mostrar QR Code">
+                    <button onclick="openQR()" class="w-10 h-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-brand-dark hover:bg-brand-yellow hover:border-brand-yellow hover:text-white transition-colors haptic-btn" aria-label="Mostrar QR Code">
                         <i class="fas fa-qrcode"></i>
                     </button>
-                    <button onclick="shareCard()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-orange transition-colors haptic-btn" aria-label="Compartilhar Cartão">
+                    <button onclick="shareCard()" class="w-10 h-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-brand-dark hover:bg-brand-yellow hover:border-brand-yellow hover:text-white transition-colors haptic-btn" aria-label="Compartilhar Cartão">
                         <i class="fas fa-share-nodes"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- 1. TOPO: Perfil -->
+            <!-- Perfil Rogério (Agência) -->
             <div class="flex flex-col items-center text-center w-full mb-6">
                 <!-- Foto Banner 16:9 sem bordas extras -->
-                <div class="w-full mb-5 fade-in-up delay-1" role="img" aria-label="Logo ABAV Bahia">
-                    <img src="logo.png" alt="Logo ABAV Bahia" class="w-full aspect-[16/9] object-contain rounded-xl">
+                <div class="w-full mb-5 fade-in-up delay-1" role="img" aria-label="Foto de Perfil Brisasol">
+                    <img src="Logo.png">
                 </div>
 
-                <!-- Dados do Profissional -->
-                <h1 class="text-3xl font-serif font-bold text-white mb-1 fade-in-up delay-1">Rogério Ribeiro Pereira</h1>
-                <h2 class="text-brand-orange text-sm font-semibold tracking-widest uppercase mb-3 fade-in-up delay-2" data-i18n="cargo">Presidente | ABAV Bahia</h2>
+                <h1 class="text-3xl font-serif font-bold text-brand-blue mb-1 fade-in-up delay-1">Rogério Ribeiro</h1>
+                <h2 class="text-brand-yellow text-sm font-bold tracking-widest uppercase mb-3 fade-in-up delay-2" data-i18n="cargo">Diretor | Brisasol Turismo</h2>
                 
-                <p class="text-brand-silver text-sm font-light leading-relaxed max-w-[300px] fade-in-up delay-2" data-i18n="bio">
-                    Desbravando novos caminhos e fortalecendo o turismo baiano através do associativismo, inovação e união do trade.
+                <p class="text-brand-gray text-sm font-medium leading-relaxed max-w-[300px] fade-in-up delay-2" data-i18n="bio">
+                    Transformando sonhos em roteiros inesquecíveis há mais de 30 anos. Especialistas em turismo emissivo, receptivo e religioso.
                 </p>
             </div>
 
-            <!-- 2. BOTÃO DE DESTAQUE: Salvar Contato (vCard) -->
-            <button onclick="downloadVCard()" class="w-full primary-btn rounded-xl py-4 flex justify-center items-center gap-3 text-white font-bold tracking-wide uppercase text-sm mb-6 fade-in-up delay-3 haptic-btn" aria-label="Salvar contato na agenda do celular">
-                <i class="fas fa-user-plus text-lg" aria-hidden="true"></i>
+            <!-- Botão de Ação Principal (Azul) -->
+            <button onclick="downloadVCard()" class="w-full primary-btn rounded-xl py-4 flex justify-center items-center gap-3 text-white font-bold tracking-wide uppercase text-sm mb-6 fade-in-up delay-3 haptic-btn">
+                <i class="fas fa-user-plus text-lg"></i>
                 <span data-i18n="btn_salvar">Salvar na Agenda</span>
             </button>
 
-            <!-- 3. MENU DE ABAS (Navegação) -->
+            <!-- Menu de Abas -->
             <div class="w-full grid grid-cols-3 gap-2 mb-6 fade-in-up delay-3" role="tablist">
-                <button onclick="switchTab('contato')" id="btn-contato" class="tab-btn active bg-white/5 border border-white/10 rounded-lg py-2 text-[11px] font-semibold tracking-wide uppercase text-brand-silver hover:text-white haptic-btn" role="tab" aria-selected="true" aria-controls="tab-contato">
+                <button onclick="switchTab('contato')" id="btn-contato" class="tab-btn active bg-gray-50 border border-gray-200 rounded-lg py-2 text-[11px] font-bold tracking-wide uppercase text-brand-gray hover:text-brand-blue haptic-btn" role="tab">
                     <span data-i18n="aba_contato">Contato</span>
                 </button>
-                <button onclick="switchTab('atuacao')" id="btn-atuacao" class="tab-btn bg-white/5 border border-white/10 rounded-lg py-2 text-[11px] font-semibold tracking-wide uppercase text-brand-silver hover:text-white haptic-btn" role="tab" aria-selected="false" aria-controls="tab-atuacao">
-                    <span data-i18n="aba_atuacao">Atuação</span>
+                <button onclick="switchTab('atuacao')" id="btn-atuacao" class="tab-btn bg-gray-50 border border-gray-200 rounded-lg py-2 text-[11px] font-bold tracking-wide uppercase text-brand-gray hover:text-brand-blue haptic-btn" role="tab">
+                    <span data-i18n="aba_atuacao">Serviços</span>
                 </button>
-                <button onclick="switchTab('fale')" id="btn-fale" class="tab-btn bg-white/5 border border-white/10 rounded-lg py-2 text-[11px] font-semibold tracking-wide uppercase text-brand-silver hover:text-white haptic-btn" role="tab" aria-selected="false" aria-controls="tab-fale">
-                    <span data-i18n="aba_fale">Fale com a ABAV</span>
+                <button onclick="switchTab('fale')" id="btn-fale" class="tab-btn bg-gray-50 border border-gray-200 rounded-lg py-2 text-[11px] font-bold tracking-wide uppercase text-brand-gray hover:text-brand-blue haptic-btn" role="tab">
+                    <span data-i18n="aba_fale">Cotação</span>
                 </button>
             </div>
 
             <!-- CONTEÚDO DAS ABAS -->
 
-            <!-- ABA 1: CONTATO E LINKS (Padrão) -->
-            <div id="tab-contato" class="tab-content active w-full fade-in-up delay-4" role="tabpanel" aria-labelledby="btn-contato">
+            <!-- ABA 1: CONTATO -->
+            <div id="tab-contato" class="tab-content active w-full fade-in-up delay-4" role="tabpanel">
                 <div class="grid grid-cols-2 gap-3 mb-6">
-                    <!-- Fila 1 -->
-                    <a href="https://wa.me/5571993085215?text=Olá%20Rogério,%20acessei%20seu%20cartão%20digital%20e%20gostaria%20de%20conversar." target="_blank" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-silver hover:text-white group" aria-label="Enviar mensagem no WhatsApp">
+                    <a href="https://wa.me/5571993085215?text=Olá,%20acessei%20o%20cartão%20digital%20da%20Brisasol%20e%20gostaria%20de%20informações%20sobre%20viagens." target="_blank" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-dark group">
                         <i class="fab fa-whatsapp text-2xl mb-2 text-[#25D366] group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs font-medium">WhatsApp</span>
+                        <span class="text-xs font-bold text-brand-gray group-hover:text-brand-blue">WhatsApp</span>
                     </a>
-                    <a href="mailto:rogerio@brisasol.com.br" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-silver hover:text-white group" aria-label="Enviar E-mail">
-                        <i class="fas fa-envelope text-2xl mb-2 text-brand-orange group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs font-medium" data-i18n="btn_email">E-mail</span>
+                    <a href="mailto:rogerio@brisasol.com.br" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-dark group">
+                        <i class="fas fa-envelope text-2xl mb-2 text-brand-yellow group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-bold text-brand-gray group-hover:text-brand-blue" data-i18n="btn_email">E-mail</span>
                     </a>
 
-                    <!-- Fila 2 -->
-                    <a href="https://instagram.com/rogerio_brisasol" target="_blank" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-silver hover:text-white group" aria-label="Acessar Instagram">
+                    <a href="https://instagram.com/rogerio_brisasol" target="_blank" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-dark group">
                         <i class="fab fa-instagram text-2xl mb-2 text-pink-500 group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs font-medium">Instagram</span>
+                        <span class="text-xs font-bold text-brand-gray group-hover:text-brand-blue">Instagram</span>
                     </a>
-                    <a href="https://abav.com.br/abav-estadual/?agencia=ABAV-BA" target="_blank" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-silver hover:text-white group" aria-label="Acessar Portal da ABAV Bahia">
-                        <i class="fas fa-globe text-2xl mb-2 text-brand-blue group-hover:text-white group-hover:scale-110 transition-transform"></i>
-                        <span class="text-xs font-medium" data-i18n="btn_portal">Portal ABAV-BA</span>
-                    </a>
-
-                    <!-- Fila 3: Sede (Largura dupla) -->
-                    <a href="https://maps.app.goo.gl/bKgcXyNg96ujamM59" target="_blank" class="glass-btn haptic-btn col-span-2 flex flex-col items-center justify-center p-4 rounded-xl text-brand-silver hover:text-white group relative overflow-hidden text-center" aria-label="Ver localização no Google Maps">
-                        <div class="absolute inset-0 bg-brand-orange/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                        <i class="fas fa-map-marker-alt text-2xl mb-2 text-red-500 group-hover:scale-110 transition-transform"></i>
-                        <span class="text-[13px] font-bold text-white mb-1" data-i18n="sede_tit">Sede ABAV Bahia - Associação Brasileira de Agências de Viagens</span>
-                        <span class="text-[11px] font-light text-brand-silver" data-i18n="sede_sub">Rua Lucaia, 65 - Rio Vermelho, Salvador/BA</span>
+                    <a href="https://brisasol.com.br/" target="_blank" class="glass-btn haptic-btn flex flex-col items-center justify-center p-4 rounded-xl text-brand-dark group">
+                        <i class="fas fa-globe text-2xl mb-2 text-brand-blue group-hover:text-brand-yellow group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xs font-bold text-brand-gray group-hover:text-brand-blue" data-i18n="btn_portal">Site Oficial</span>
                     </a>
 
-                    <!-- Botão Busca de Agências -->
-                    <button onclick="openSearchView()" class="glass-btn haptic-btn col-span-2 flex items-center justify-between p-4 rounded-xl text-left group border-brand-blue/30 relative overflow-hidden" aria-label="Buscar agências filiadas">
-                        <div class="absolute inset-0 bg-brand-blue/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <button onclick="openSearchView()" class="glass-btn haptic-btn col-span-2 flex items-center justify-between p-4 rounded-xl text-left group border-brand-yellow/30 relative overflow-hidden bg-white">
+                        <div class="absolute inset-0 bg-brand-yellow/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         <div class="flex items-center gap-3 relative z-10">
                             <div class="w-10 h-10 rounded-full bg-brand-blue flex items-center justify-center text-white shadow-lg">
-                                <i class="fas fa-search" aria-hidden="true"></i>
+                                <i class="fas fa-suitcase-rolling"></i>
                             </div>
                             <div>
-                                <h3 class="text-[13px] font-bold text-white group-hover:text-brand-blue transition-colors" data-i18n="btn_busca_tit">Encontre Agências Filiadas</h3>
-                                <p class="text-[10px] text-brand-silver font-light uppercase tracking-wider mt-0.5" data-i18n="btn_busca_sub">Valide sua agência de turismo</p>
+                                <h3 class="text-[13px] font-bold text-brand-dark group-hover:text-brand-blue transition-colors" data-i18n="btn_busca_tit">Explore Nossos Pacotes</h3>
+                                <p class="text-[10px] text-brand-gray font-bold uppercase tracking-wider mt-0.5" data-i18n="btn_busca_sub">Veja as próximas saídas</p>
                             </div>
                         </div>
-                        <i class="fas fa-chevron-right text-brand-silver group-hover:text-brand-blue transition-colors relative z-10" aria-hidden="true"></i>
+                        <i class="fas fa-chevron-right text-brand-gray group-hover:text-brand-yellow transition-colors relative z-10"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- ABA 2: ÁREAS DE ATUAÇÃO -->
-            <div id="tab-atuacao" class="tab-content w-full" role="tabpanel" aria-labelledby="btn-atuacao">
+            <!-- ABA 2: SERVIÇOS -->
+            <div id="tab-atuacao" class="tab-content w-full" role="tabpanel">
                 <div class="flex flex-col gap-3 mb-6">
                     
-                    <!-- Card Serviço 1 -->
                     <div class="glass-btn p-4 rounded-xl text-left">
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-8 h-8 rounded-full bg-brand-blue/20 flex items-center justify-center text-brand-blue">
-                                <i class="fas fa-handshake"></i>
-                            </div>
-                            <h3 class="text-sm font-bold text-white" data-i18n="serv1_tit">Representação Institucional</h3>
+                            <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue shadow-sm border border-blue-100"><i class="fas fa-bus"></i></div>
+                            <h3 class="text-sm font-bold text-brand-dark" data-i18n="serv1_tit">Excursões Nacionais</h3>
                         </div>
-                        <p class="text-xs text-brand-silver font-light mb-3" data-i18n="serv1_desc">Defesa dos interesses do trade turístico baiano e participação em conselhos e eventos do setor.</p>
-                        <button onclick="fillForm('Institucional')" class="text-[10px] uppercase tracking-wider text-brand-orange hover:text-white font-bold haptic-btn" data-i18n="serv_falar">Falar sobre isso <i class="fas fa-arrow-right ml-1"></i></button>
+                        <p class="text-xs text-brand-gray font-medium mb-3" data-i18n="serv1_desc">Roteiros completos de ônibus ou aéreo para o Nordeste, festas juninas e principais destinos do Brasil.</p>
+                        <button onclick="fillForm('Pacotes Nacionais')" class="text-[10px] uppercase tracking-wider text-brand-blue hover:text-brand-yellow font-bold haptic-btn" data-i18n="serv_falar">Solicitar Cotação <i class="fas fa-arrow-right ml-1"></i></button>
                     </div>
                     
-                    <!-- Card Serviço 2 -->
                     <div class="glass-btn p-4 rounded-xl text-left">
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-8 h-8 rounded-full bg-brand-orange/20 flex items-center justify-center text-brand-orange">
-                                <i class="fas fa-network-wired"></i>
-                            </div>
-                            <h3 class="text-sm font-bold text-white" data-i18n="serv2_tit">Parcerias B2B</h3>
+                            <div class="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center text-brand-yellow shadow-sm border border-yellow-100"><i class="fas fa-church"></i></div>
+                            <h3 class="text-sm font-bold text-brand-dark" data-i18n="serv2_tit">Turismo Religioso</h3>
                         </div>
-                        <p class="text-xs text-brand-silver font-light mb-3" data-i18n="serv2_desc">Conexão direta com fornecedores, hotelaria, operadoras e companhias aéreas que desejam investir na Bahia.</p>
-                        <button onclick="fillForm('Proposta de Parceria (Fornecedores)')" class="text-[10px] uppercase tracking-wider text-brand-orange hover:text-white font-bold haptic-btn" data-i18n="serv_falar">Falar sobre isso <i class="fas fa-arrow-right ml-1"></i></button>
+                        <p class="text-xs text-brand-gray font-medium mb-3" data-i18n="serv2_desc">Especialistas em roteiros de fé, incluindo caminhos de Santa Dulce dos Pobres e santuários.</p>
+                        <button onclick="fillForm('Turismo Religioso')" class="text-[10px] uppercase tracking-wider text-brand-blue hover:text-brand-yellow font-bold haptic-btn" data-i18n="serv_falar">Solicitar Cotação <i class="fas fa-arrow-right ml-1"></i></button>
                     </div>
 
-                    <!-- Card Serviço 3 -->
                     <div class="glass-btn p-4 rounded-xl text-left">
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <h3 class="text-sm font-bold text-white" data-i18n="serv3_tit">Capacitação e Eventos</h3>
+                            <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue shadow-sm border border-blue-100"><i class="fas fa-umbrella-beach"></i></div>
+                            <h3 class="text-sm font-bold text-brand-dark" data-i18n="serv3_tit">Receptivo em Salvador</h3>
                         </div>
-                        <p class="text-xs text-brand-silver font-light mb-3" data-i18n="serv3_desc">Promoção de palestras, workshops e o ABAV Educa para qualificar os agentes de viagens.</p>
-                        <button onclick="fillForm('Convite para Eventos')" class="text-[10px] uppercase tracking-wider text-brand-orange hover:text-white font-bold haptic-btn" data-i18n="serv_falar">Falar sobre isso <i class="fas fa-arrow-right ml-1"></i></button>
+                        <p class="text-xs text-brand-gray font-medium mb-3" data-i18n="serv3_desc">City tours, passeios pelo Litoral Norte, traslados e experiências culturais na Bahia.</p>
+                        <button onclick="fillForm('Receptivo e Passeios')" class="text-[10px] uppercase tracking-wider text-brand-blue hover:text-brand-yellow font-bold haptic-btn" data-i18n="serv_falar">Solicitar Cotação <i class="fas fa-arrow-right ml-1"></i></button>
                     </div>
 
-                    <!-- Card Serviço 4 -->
                     <div class="glass-btn p-4 rounded-xl text-left">
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <h3 class="text-sm font-bold text-white" data-i18n="serv4_tit">Fomento do Turismo</h3>
+                            <div class="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center text-brand-yellow shadow-sm border border-yellow-100"><i class="fas fa-ticket-alt"></i></div>
+                            <h3 class="text-sm font-bold text-brand-dark" data-i18n="serv4_tit">Consultoria Completa</h3>
                         </div>
-                        <p class="text-xs text-brand-silver font-light mb-3" data-i18n="serv4_desc">Ações conjuntas com o poder público para promover o destino Bahia e combater a informalidade.</p>
-                        <button onclick="fillForm('Imprensa / Assessoria')" class="text-[10px] uppercase tracking-wider text-brand-orange hover:text-white font-bold haptic-btn" data-i18n="serv_falar">Falar sobre isso <i class="fas fa-arrow-right ml-1"></i></button>
+                        <p class="text-xs text-brand-gray font-medium mb-3" data-i18n="serv4_desc">Emissão de passagens aéreas, reservas de hotéis, aluguel de carros e seguro viagem.</p>
+                        <button onclick="fillForm('Passagens e Hospedagem')" class="text-[10px] uppercase tracking-wider text-brand-blue hover:text-brand-yellow font-bold haptic-btn" data-i18n="serv_falar">Solicitar Cotação <i class="fas fa-arrow-right ml-1"></i></button>
                     </div>
 
-                    <!-- Card Destaque: Associe-se -->
-                    <button onclick="openFiliacao()" class="w-full haptic-btn glass-btn p-4 rounded-xl text-left group border-brand-orange/30 block mt-2" aria-label="Quero filiar minha agência">
+                    <button onclick="fillForm('Grupos e Fretamento')" class="w-full haptic-btn glass-btn p-4 rounded-xl text-left group border-brand-yellow/40 block mt-2 bg-white">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-white shadow-md">
-                                    <i class="fas fa-star"></i>
-                                </div>
+                                <div class="w-8 h-8 rounded-full bg-brand-yellow flex items-center justify-center text-white shadow-md"><i class="fas fa-users"></i></div>
                                 <div>
-                                    <h3 class="text-sm font-bold text-white group-hover:text-brand-orange transition-colors" data-i18n="btn_filie_tit">Filie sua Agência</h3>
-                                    <p class="text-[10px] text-brand-silver font-light uppercase tracking-wider mt-0.5" data-i18n="btn_filie_sub">Seja um associado ABAV</p>
+                                    <h3 class="text-sm font-bold text-brand-dark group-hover:text-brand-blue transition-colors" data-i18n="btn_filie_tit">Grupos e Fretamentos</h3>
+                                    <p class="text-[10px] text-brand-gray font-bold uppercase tracking-wider mt-0.5" data-i18n="btn_filie_sub">Organize a viagem da sua turma</p>
                                 </div>
                             </div>
-                            <i class="fas fa-chevron-right text-brand-silver group-hover:text-brand-orange transition-colors"></i>
+                            <i class="fas fa-chevron-right text-brand-gray group-hover:text-brand-blue transition-colors"></i>
                         </div>
                     </button>
                 </div>
             </div>
 
-            <!-- ABA 3: FALE COM A ABAV -->
-            <div id="tab-fale" class="tab-content w-full" role="tabpanel" aria-labelledby="btn-fale">
-                <div class="glass-btn p-5 rounded-xl mb-6">
-                    <h3 class="text-sm font-bold text-white mb-4 text-center border-b border-white/10 pb-3" data-i18n="fale_tit">
-                        Fale com a ABAV
-                    </h3>
+            <!-- ABA 3: FALE CONOSCO (COTAÇÃO) -->
+            <div id="tab-fale" class="tab-content w-full" role="tabpanel">
+                <div class="glass-btn p-5 rounded-xl mb-6 bg-white">
+                    <h3 class="text-sm font-bold text-brand-blue mb-4 text-center border-b border-gray-200 pb-3" data-i18n="fale_tit">Solicite sua Viagem</h3>
                     
-                    <form action="mailto:presidencia.ba@abav.com.br" method="POST" enctype="text/plain" class="w-full flex flex-col gap-4" onsubmit="handleFormSubmit()">
+                    <form class="w-full flex flex-col gap-4" onsubmit="handleFormSubmit(event)">
                         
-                        <!-- Nome -->
                         <div class="flex flex-col gap-1">
-                            <label for="form-nome" class="text-[10px] font-semibold text-brand-silver uppercase tracking-wider ml-1" data-i18n="form_lbl_nome">Nome Completo</label>
+                            <label for="form-nome" class="text-[10px] font-bold text-brand-gray uppercase tracking-wider ml-1" data-i18n="form_lbl_nome">Nome Completo</label>
                             <input type="text" id="form-nome" name="Nome" required autocomplete="name"
-                                   class="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-2.5 text-xs text-white placeholder-brand-silver/30 focus:outline-none focus:border-brand-orange transition-colors">
+                                   class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-brand-dark placeholder-gray-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors shadow-sm">
                         </div>
 
-                        <!-- E-mail -->
                         <div class="flex flex-col gap-1">
-                            <label for="form-email" class="text-[10px] font-semibold text-brand-silver uppercase tracking-wider ml-1" data-i18n="form_lbl_email">E-mail para Retorno</label>
+                            <label for="form-email" class="text-[10px] font-bold text-brand-gray uppercase tracking-wider ml-1" data-i18n="form_lbl_email">E-mail</label>
                             <input type="email" id="form-email" name="Email" required autocomplete="email"
-                                   class="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-2.5 text-xs text-white placeholder-brand-silver/30 focus:outline-none focus:border-brand-orange transition-colors">
+                                   class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-brand-dark placeholder-gray-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors shadow-sm">
                         </div>
 
-                        <!-- WhatsApp -->
                         <div class="flex flex-col gap-1">
-                            <label for="form-whatsapp" class="text-[10px] font-semibold text-brand-silver uppercase tracking-wider ml-1" data-i18n="form_lbl_whats">WhatsApp</label>
+                            <label for="form-whatsapp" class="text-[10px] font-bold text-brand-gray uppercase tracking-wider ml-1" data-i18n="form_lbl_whats">WhatsApp</label>
                             <input type="tel" id="form-whatsapp" name="WhatsApp" required autocomplete="tel"
-                                   class="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-2.5 text-xs text-white placeholder-brand-silver/30 focus:outline-none focus:border-brand-orange transition-colors">
+                                   class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-brand-dark placeholder-gray-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors shadow-sm">
                         </div>
                         
-                        <!-- Empresa -->
                         <div class="flex flex-col gap-1">
-                            <label for="form-empresa" class="text-[10px] font-semibold text-brand-silver uppercase tracking-wider ml-1" data-i18n="form_lbl_empresa">Empresa / Agência</label>
-                            <input type="text" id="form-empresa" name="Empresa" autocomplete="organization"
-                                   class="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-2.5 text-xs text-white placeholder-brand-silver/30 focus:outline-none focus:border-brand-orange transition-colors">
+                            <label for="form-empresa" class="text-[10px] font-bold text-brand-gray uppercase tracking-wider ml-1" data-i18n="form_lbl_empresa">Destino Desejado</label>
+                            <input type="text" id="form-empresa" name="Destino" autocomplete="address-level2"
+                                   class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-brand-dark placeholder-gray-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors shadow-sm">
                         </div>
 
-                        <!-- Assunto -->
                         <div class="flex flex-col gap-1">
-                            <label for="assunto-select" class="text-[10px] font-semibold text-brand-silver uppercase tracking-wider ml-1" data-i18n="form_lbl_assunto">Motivo do Contato</label>
-                            <select id="assunto-select" name="Assunto" required onchange="updateDefaultMessage()"
-                                    class="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange transition-colors appearance-none cursor-pointer">
-                                <option value="" disabled selected class="text-black" data-i18n="form_opt_padrao">Selecione o motivo...</option>
-                                <option value="Dúvidas sobre Filiação" class="bg-[#030e1a] text-white">Dúvidas sobre Filiação</option>
-                                <option value="Proposta de Parceria (Fornecedores)" class="bg-[#030e1a] text-white">Proposta de Parceria (Fornecedores)</option>
-                                <option value="Convite para Eventos" class="bg-[#030e1a] text-white">Convite para Eventos</option>
-                                <option value="Imprensa / Assessoria" class="bg-[#030e1a] text-white">Imprensa / Assessoria</option>
-                                <option value="Institucional" class="bg-[#030e1a] text-white">Institucional</option>
-                                <option value="Outros" class="bg-[#030e1a] text-white">Outros Assuntos</option>
+                            <label for="assunto-select" class="text-[10px] font-bold text-brand-gray uppercase tracking-wider ml-1" data-i18n="form_lbl_assunto">Tipo de Viagem</label>
+                            <select id="assunto-select" name="Servico" required onchange="updateMessageText()"
+                                    class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-brand-dark focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors appearance-none cursor-pointer shadow-sm">
+                                <option value="" disabled selected class="text-gray-500" data-i18n="form_opt_padrao">Selecione o serviço...</option>
+                                <option value="Pacotes Nacionais" class="bg-white text-brand-dark">Pacotes Nacionais / Excursões</option>
+                                <option value="Turismo Religioso" class="bg-white text-brand-dark">Turismo Religioso</option>
+                                <option value="Receptivo e Passeios" class="bg-white text-brand-dark">Receptivo e Passeios na Bahia</option>
+                                <option value="Passagens e Hospedagem" class="bg-white text-brand-dark">Passagens Aéreas e Hospedagem</option>
+                                <option value="Grupos e Fretamento" class="bg-white text-brand-dark">Grupos e Fretamentos de Ônibus</option>
+                                <option value="Outros" class="bg-white text-brand-dark">Outros</option>
                             </select>
                         </div>
 
-                        <!-- Mensagem -->
                         <div class="flex flex-col gap-1">
-                            <label for="mensagem-box" class="text-[10px] font-semibold text-brand-silver uppercase tracking-wider ml-1" data-i18n="form_lbl_msg">Mensagem</label>
+                            <label for="mensagem-box" class="text-[10px] font-bold text-brand-gray uppercase tracking-wider ml-1" data-i18n="form_lbl_msg">Mensagem</label>
                             <textarea id="mensagem-box" name="Mensagem" rows="3" required
-                                      class="w-full bg-black/30 border border-white/10 rounded-lg px-4 py-2.5 text-xs text-white placeholder-brand-silver/30 focus:outline-none focus:border-brand-orange transition-colors resize-none"></textarea>
+                                      class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-brand-dark placeholder-gray-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors resize-none shadow-sm"></textarea>
                         </div>
 
-                        <button type="submit" id="submit-btn" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold rounded-lg py-3 text-xs uppercase tracking-wider transition-colors mt-1 haptic-btn flex items-center justify-center gap-2">
-                            <span data-i18n="form_btn_enviar">Enviar Mensagem</span>
+                        <button type="submit" id="submit-btn" class="w-full bg-brand-blue hover:bg-blue-800 text-white font-bold rounded-lg py-3 text-xs uppercase tracking-wider transition-colors mt-1 haptic-btn flex justify-center items-center gap-2 shadow-md">
+                            <i class="fas fa-paper-plane"></i> <span id="submit-text" data-i18n="form_btn_enviar">Enviar Solicitação</span>
                         </button>
-                        <p class="text-[9px] text-center text-brand-silver/50 mt-1" data-i18n="form_aviso">Sua mensagem será direcionada ao e-mail institucional.</p>
+                        <p class="text-[9px] text-center text-brand-gray mt-1 font-medium" data-i18n="form_aviso">Sua mensagem será respondida em breve.</p>
                     </form>
                 </div>
             </div>
 
-            <!-- 4. RODAPÉ -->
-            <footer class="w-full flex flex-col items-center border-t border-white/10 pt-6 fade-in-up delay-4" role="contentinfo">
-                <p class="text-[10px] text-brand-silver/70 mb-3 uppercase tracking-widest text-center" data-i18n="rodape_seguir">Acompanhe a ABAV Nacional</p>
+            <footer class="w-full flex flex-col items-center border-t border-gray-200 pt-6 fade-in-up delay-4">
+                <p class="text-[10px] text-brand-gray mb-3 uppercase tracking-widest text-center font-bold" data-i18n="rodape_seguir">Acompanhe nas Redes</p>
                 <div class="flex gap-3 mb-5 flex-wrap justify-center">
-                    <a href="https://www.instagram.com/abavnacional/" target="_blank" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-brand-silver hover:bg-brand-orange hover:text-white transition-colors haptic-btn" aria-label="Instagram">
+                    <a href="https://instagram.com/rogerio_brisasol" target="_blank" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-brand-gray hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors haptic-btn shadow-sm">
                         <i class="fab fa-instagram text-sm"></i>
                     </a>
-                    <a href="https://www.facebook.com/AbavNacional/?locale=pt_BR" target="_blank" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-brand-silver hover:bg-brand-orange hover:text-white transition-colors haptic-btn" aria-label="Facebook">
+                    <a href="https://www.instagram.com/brisasolturismo/" target="_blank" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-brand-gray hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors haptic-btn shadow-sm">
+                        <i class="fab fa-instagram text-sm"></i>
+                    </a>
+                    <a href="https://www.facebook.com/brisasolturismo?locale=pt_BR" target="_blank" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-brand-gray hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors haptic-btn shadow-sm">
                         <i class="fab fa-facebook-f text-sm"></i>
                     </a>
-                    <a href="https://www.linkedin.com/company/abav/?originalSubdomain=br" target="_blank" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-brand-silver hover:bg-brand-orange hover:text-white transition-colors haptic-btn" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in text-sm"></i>
-                    </a>
-                    <a href="https://x.com/abavnacional/with_replies" target="_blank" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-brand-silver hover:bg-brand-orange hover:text-white transition-colors haptic-btn" aria-label="X Twitter">
-                        <i class="fab fa-x-twitter text-sm"></i>
-                    </a>
-                    <a href="https://www.youtube.com/channel/UCTVUeiGlMK-evBrEB7LC5Kg" target="_blank" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-brand-silver hover:bg-brand-orange hover:text-white transition-colors haptic-btn" aria-label="YouTube">
-                        <i class="fab fa-youtube text-sm"></i>
+                    <a href="https://brisasol.com.br" target="_blank" class="w-9 h-9 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-brand-gray hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors haptic-btn shadow-sm">
+                        <i class="fas fa-globe text-sm"></i>
                     </a>
                 </div>
-                <p class="text-[10px] text-brand-silver/40 tracking-widest uppercase text-center">© <span id="currentYear"></span> ABAV Bahia.<br><span data-i18n="rodape_direitos">Todos os direitos reservados.</span></p>
+                <p class="text-[10px] text-brand-gray/80 tracking-widest uppercase text-center font-medium">© <span id="currentYear"></span> Brisasol Turismo.<br><span data-i18n="rodape_direitos">Todos os direitos reservados.</span></p>
             </footer>
 
         </div> <!-- FIM DO MAIN-VIEW -->
 
-        <!-- VISTA SECUNDÁRIA: BUSCA DE AGÊNCIAS (IN-CARD) -->
+        <!-- VISTA SECUNDÁRIA: BUSCA (IN-CARD) -->
         <div id="search-view" class="w-full flex-col transition-opacity duration-300 opacity-0 hidden" style="height: 600px; max-height: 80vh;">
             
             <div class="flex items-center justify-between w-full mb-4">
-                <button onclick="closeSearchView()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-orange transition-colors haptic-btn" aria-label="Voltar para o cartão">
+                <button onclick="closeSearchView()" class="w-10 h-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-brand-dark hover:bg-brand-yellow hover:border-brand-yellow hover:text-white transition-colors haptic-btn shadow-sm">
                     <i class="fas fa-arrow-left"></i>
                 </button>
-                <h3 id="search-titulo" class="text-sm font-bold text-white flex-1 text-center uppercase tracking-wide" data-i18n="modal_busca_tit">Busca de Associados</h3>
+                <h3 class="text-sm font-bold text-brand-blue flex-1 text-center uppercase tracking-wide" data-i18n="modal_busca_tit">Portal Brisasol</h3>
                 <div class="w-10"></div> 
             </div>
 
-            <div class="w-full flex-1 bg-white rounded-xl overflow-hidden relative shadow-inner">
-                <iframe src="https://abav.com.br/associados-abav/?estado=BA" class="w-full h-full border-0 absolute inset-0" title="Busca de Associados ABAV" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+            <div class="w-full flex-1 bg-white rounded-xl overflow-hidden relative shadow-md border border-gray-200">
+                <iframe src="https://brisasol.com.br/" class="w-full h-full border-0 absolute inset-0" title="Site Brisasol Turismo" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
             </div>
 
-            <a href="https://abav.com.br/associados-abav/?estado=BA" target="_blank" class="mt-4 text-[11px] text-brand-silver hover:text-white flex items-center justify-center gap-2 haptic-btn transition-colors w-full">
-                <span data-i18n="btn_nova_aba">Abrir em nova aba</span> <i class="fas fa-external-link-alt"></i>
+            <a href="https://brisasol.com.br/" target="_blank" class="mt-4 text-[11px] font-bold text-brand-gray hover:text-brand-blue flex items-center justify-center gap-2 haptic-btn transition-colors w-full">
+                <span data-i18n="btn_nova_aba">Abrir site completo</span> <i class="fas fa-external-link-alt"></i>
             </a>
             
         </div>
 
     </main>
 
-    <!-- Modal do QR Code -->
-    <div id="qr-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+    <!-- Modal do QR Code e Toast -->
+    <div id="qr-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center z-50 opacity-0 transition-opacity duration-300">
         <div class="glass-card rounded-[2rem] p-8 flex flex-col items-center relative transform scale-95 transition-transform duration-300" id="qr-modal-content">
-            <button onclick="closeQR()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-brand-orange transition-colors haptic-btn" aria-label="Fechar">
+            <button onclick="closeQR()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 border border-gray-200 text-brand-dark hover:bg-brand-yellow hover:text-white hover:border-brand-yellow transition-colors haptic-btn">
                 <i class="fas fa-times"></i>
             </button>
-            <h3 class="text-lg font-bold text-white mb-4" data-i18n="qr_titulo">Escaneie o Cartão</h3>
-            <div id="qrcode-container" class="p-4 bg-white rounded-xl shadow-lg" aria-label="Imagem do QR Code"></div>
-            <p class="text-[10px] text-brand-silver mt-4 text-center" data-i18n="qr_sub">Aponte a câmera do celular</p>
+            <h3 class="text-lg font-bold text-brand-blue mb-4" data-i18n="qr_titulo">Escaneie o Cartão</h3>
+            <div id="qrcode-container" class="p-4 bg-white rounded-xl shadow-lg border border-gray-200"></div>
+            <p class="text-[10px] font-bold text-brand-gray mt-4 text-center" data-i18n="qr_sub">Aponte a câmera do celular</p>
         </div>
     </div>
 
-    <!-- Toast de Notificação -->
-    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-brand-orange text-white px-6 py-3 rounded-full shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none" role="alert">
-        <i class="fas fa-check-circle"></i>
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-brand-blue text-white px-6 py-3 rounded-full shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none">
+        <i class="fas fa-check-circle text-brand-yellow"></i>
         <span id="toast-msg" class="text-sm font-semibold">Link copiado!</span>
     </div>
 
-    <!-- Scripts de Funcionalidade -->
     <script>
-        // URL Oficial para QR Code e Compartilhamento
-        const cardUrl = "https://ctrlzmarketingdesign.github.io/sinodo/";
+        const cardUrl = "https://ctrlzmarketingdesign.github.io/brisasol";
         
         const translations = {
             pt: {
-                cargo: "Presidente | ABAV Bahia",
-                bio: "Desbravando novos caminhos e fortalecendo o turismo baiano através do associativismo, inovação e união do trade.",
+                cargo: "Diretor Executivo | Brisasol Turismo",
+                bio: "Transformando sonhos em roteiros inesquecíveis há mais de 30 anos. Especialistas em turismo emissivo, receptivo e religioso.",
                 btn_salvar: "Salvar na Agenda",
                 aba_contato: "Contato",
-                aba_atuacao: "Atuação",
-                aba_fale: "Fale com a ABAV",
+                aba_atuacao: "Serviços",
+                aba_fale: "Cotação",
                 btn_email: "E-mail",
-                btn_portal: "Portal ABAV-BA",
-                sede_tit: "Sede ABAV Bahia - Associação Brasileira de Agências de Viagens",
-                sede_sub: "Rua Lucaia, 65 - Rio Vermelho, Salvador/BA",
-                btn_busca_tit: "Encontre Agências Filiadas",
-                btn_busca_sub: "Valide sua agência de turismo",
-                serv1_tit: "Representação Institucional",
-                serv1_desc: "Defesa dos interesses do trade turístico baiano e participação em conselhos e eventos do setor.",
-                serv2_tit: "Parcerias B2B",
-                serv2_desc: "Conexão direta com fornecedores, hotelaria, operadoras e companhias aéreas que desejam investir na Bahia.",
-                serv3_tit: "Capacitação e Eventos",
-                serv3_desc: "Promoção de palestras, workshops e o ABAV Educa para qualificar os agentes de viagens.",
-                serv4_tit: "Fomento do Turismo",
-                serv4_desc: "Ações conjuntas com o poder público para promover o destino Bahia e combater a informalidade.",
-                serv_falar: "Falar sobre isso",
-                btn_filie_tit: "Filie sua Agência",
-                btn_filie_sub: "Seja um associado ABAV",
-                fale_tit: "Fale com a ABAV",
+                btn_portal: "Site Oficial",
+                sede_tit: "Brisasol Turismo & Eventos",
+                sede_sub: "Salvador, Bahia - Brasil",
+                btn_busca_tit: "Explore Nossos Pacotes",
+                btn_busca_sub: "Veja as próximas saídas",
+                serv1_tit: "Excursões Nacionais",
+                serv1_desc: "Roteiros completos de ônibus ou aéreo para o Nordeste, festas juninas e principais destinos do Brasil.",
+                serv2_tit: "Turismo Religioso",
+                serv2_desc: "Especialistas em roteiros de fé, incluindo caminhos de Santa Dulce dos Pobres e santuários.",
+                serv3_tit: "Receptivo em Salvador",
+                serv3_desc: "City tours, passeios pelo Litoral Norte, traslados e experiências culturais na Bahia.",
+                serv4_tit: "Consultoria Completa",
+                serv4_desc: "Emissão de passagens aéreas, reservas de hotéis, aluguel de carros e seguro viagem.",
+                serv_falar: "Solicitar Cotação",
+                btn_filie_tit: "Grupos e Fretamentos",
+                btn_filie_sub: "Organize a viagem da sua turma",
+                fale_tit: "Solicite sua Viagem",
                 form_lbl_nome: "Nome Completo",
-                form_lbl_email: "E-mail para Retorno",
+                form_lbl_email: "E-mail",
                 form_lbl_whats: "WhatsApp",
-                form_lbl_empresa: "Empresa / Agência",
-                form_lbl_assunto: "Motivo do Contato",
+                form_lbl_empresa: "Destino Desejado",
+                form_lbl_assunto: "Tipo de Viagem",
                 form_lbl_msg: "Mensagem",
-                form_opt_padrao: "Selecione o motivo...",
-                form_btn_enviar: "Enviar Mensagem",
-                form_aviso: "Sua mensagem será direcionada ao e-mail institucional.",
-                rodape_seguir: "Acompanhe a ABAV Nacional",
+                form_opt_padrao: "Selecione o serviço...",
+                form_btn_enviar: "Enviar Solicitação",
+                form_aviso: "Sua mensagem será respondida em breve.",
+                rodape_seguir: "Acompanhe nas Redes",
                 rodape_direitos: "Todos os direitos reservados.",
                 qr_titulo: "Escaneie o Cartão",
                 qr_sub: "Aponte a câmera do celular",
                 toast_copiado: "Link copiado!",
-                modal_busca_tit: "Busca de Associados",
-                btn_nova_aba: "Abrir em nova aba"
+                modal_busca_tit: "Portal Brisasol",
+                btn_nova_aba: "Abrir site completo"
             },
             en: {
-                cargo: "President | ABAV Bahia",
-                bio: "Forging new paths and strengthening Bahian tourism through association, innovation, and trade unity.",
+                cargo: "Executive Director | Brisasol Turismo",
+                bio: "Turning dreams into unforgettable itineraries for over 30 years. Experts in outbound, inbound, and religious tourism.",
                 btn_salvar: "Save to Contacts",
                 aba_contato: "Contact",
-                aba_atuacao: "Expertise",
-                aba_fale: "Contact ABAV",
+                aba_atuacao: "Services",
+                aba_fale: "Quote",
                 btn_email: "E-mail",
-                btn_portal: "ABAV-BA Portal",
-                sede_tit: "ABAV Bahia Headquarters - Brazilian Association of Travel Agencies",
-                sede_sub: "65 Lucaia St - Rio Vermelho, Salvador/BA - Brazil",
-                btn_busca_tit: "Find Affiliated Agencies",
-                btn_busca_sub: "Validate your travel agency",
-                serv1_tit: "Institutional Representation",
-                serv1_desc: "Defending the interests of the Bahian tourist trade and participating in sector events.",
-                serv2_tit: "B2B Partnerships",
-                serv2_desc: "Direct connection with suppliers, hotels, operators, and airlines looking to invest in Bahia.",
-                serv3_tit: "Training and Events",
-                serv3_desc: "Promoting lectures, workshops, and ABAV Educa to qualify travel agents.",
-                serv4_tit: "Tourism Promotion",
-                serv4_desc: "Joint actions with the government to promote Bahia and fight informality.",
-                serv_falar: "Let's talk about it",
-                btn_filie_tit: "Affiliate Your Agency",
-                btn_filie_sub: "Become an ABAV member",
-                fale_tit: "Contact ABAV",
+                btn_portal: "Official Website",
+                sede_tit: "Brisasol Travel Agency",
+                sede_sub: "Salvador, Bahia - Brazil",
+                btn_busca_tit: "Explore Our Packages",
+                btn_busca_sub: "See upcoming tours",
+                serv1_tit: "National Tours",
+                serv1_desc: "Complete bus or flight itineraries to the Northeast and major destinations in Brazil.",
+                serv2_tit: "Religious Tourism",
+                serv2_desc: "Experts in faith-based itineraries, including paths of St. Dulce and major sanctuaries.",
+                serv3_tit: "Inbound Salvador",
+                serv3_desc: "City tours, North Coast trips, transfers, and cultural experiences in Bahia.",
+                serv4_tit: "Full Consulting",
+                serv4_desc: "Flight ticketing, hotel reservations, car rentals, and travel insurance.",
+                serv_falar: "Request Quote",
+                btn_filie_tit: "Groups & Charters",
+                btn_filie_sub: "Organize your group trip",
+                fale_tit: "Request Your Trip",
                 form_lbl_nome: "Full Name",
-                form_lbl_email: "Reply E-mail",
+                form_lbl_email: "E-mail",
                 form_lbl_whats: "WhatsApp",
-                form_lbl_empresa: "Company / Agency",
-                form_lbl_assunto: "Subject",
+                form_lbl_empresa: "Desired Destination",
+                form_lbl_assunto: "Trip Type",
                 form_lbl_msg: "Message",
-                form_opt_padrao: "Select a reason...",
-                form_btn_enviar: "Send Message",
-                form_aviso: "Your message will be sent to our institutional e-mail.",
-                rodape_seguir: "Follow ABAV National",
+                form_opt_padrao: "Select a service...",
+                form_btn_enviar: "Send Request",
+                form_aviso: "We will reply to your message shortly.",
+                rodape_seguir: "Follow Us",
                 rodape_direitos: "All rights reserved.",
                 qr_titulo: "Scan this Card",
                 qr_sub: "Point your phone camera",
                 toast_copiado: "Link copied!",
-                modal_busca_tit: "Member Search",
-                btn_nova_aba: "Open in new tab"
+                modal_busca_tit: "Brisasol Portal",
+                btn_nova_aba: "Open full website"
             },
             es: {
-                cargo: "Presidente | ABAV Bahia",
-                bio: "Forjando nuevos caminos y fortaleciendo el turismo bahiano a través de la asociación, innovación y unión del sector.",
+                cargo: "Director Ejecutivo | Brisasol Turismo",
+                bio: "Transformando sueños en viajes inolvidables por más de 30 años. Especialistas en turismo emisor, receptivo y religioso.",
                 btn_salvar: "Guardar Contacto",
                 aba_contato: "Contacto",
-                aba_atuacao: "Actuación",
-                aba_fale: "Hable con ABAV",
+                aba_atuacao: "Servicios",
+                aba_fale: "Cotización",
                 btn_email: "Correo",
-                btn_portal: "Portal ABAV-BA",
-                sede_tit: "Sede ABAV Bahia - Asociación Brasileña de Agencias de Viajes",
-                sede_sub: "Calle Lucaia, 65 - Rio Vermelho, Salvador/BA - Brasil",
-                btn_busca_tit: "Encuentre Agencias Afiliadas",
-                btn_busca_sub: "Valide su agencia de turismo",
-                serv1_tit: "Representación Institucional",
-                serv1_desc: "Defensa de los intereses del sector turístico bahiano y participación en eventos del área.",
-                serv2_tit: "Alianzas B2B",
-                serv2_desc: "Conexión directa con proveedores, hoteles y aerolíneas que deseen invertir en Bahía.",
-                serv3_tit: "Capacitación y Eventos",
-                serv3_desc: "Promoción de charlas, talleres y ABAV Educa para calificar a los agentes de viajes.",
-                serv4_tit: "Fomento del Turismo",
-                serv4_desc: "Acciones conjuntas con el gobierno para promover el destino Bahía y combatir la informalidad.",
-                serv_falar: "Hablemos de esto",
-                btn_filie_tit: "Afilie su Agencia",
-                btn_filie_sub: "Sea un asociado ABAV",
-                fale_tit: "Hable con ABAV",
+                btn_portal: "Sitio Oficial",
+                sede_tit: "Agencia Brisasol Turismo",
+                sede_sub: "Salvador, Bahía - Brasil",
+                btn_busca_tit: "Explore Nuestros Paquetes",
+                btn_busca_sub: "Vea las próximas salidas",
+                serv1_tit: "Excursiones Nacionales",
+                serv1_desc: "Rutas completas en autobús o vuelo al Nordeste y los principales destinos de Brasil.",
+                serv2_tit: "Turismo Religioso",
+                serv2_desc: "Especialistas en rutas de fe, incluyendo los caminos de Santa Dulce y santuarios.",
+                serv3_tit: "Receptivo en Salvador",
+                serv3_desc: "City tours, paseos por la Costa Norte, traslados y experiencias culturales en Bahía.",
+                serv4_tit: "Consultoría Completa",
+                serv4_desc: "Emisión de boletos aéreos, reservas de hoteles, alquiler de autos y seguros.",
+                serv_falar: "Solicitar Cotización",
+                btn_filie_tit: "Grupos y Fletamentos",
+                btn_filie_sub: "Organice el viaje de su grupo",
+                fale_tit: "Solicite su Viaje",
                 form_lbl_nome: "Nombre Completo",
-                form_lbl_email: "Correo de Respuesta",
+                form_lbl_email: "Correo",
                 form_lbl_whats: "WhatsApp",
-                form_lbl_empresa: "Empresa / Agencia",
-                form_lbl_assunto: "Asunto",
+                form_lbl_empresa: "Destino Deseado",
+                form_lbl_assunto: "Tipo de Viaje",
                 form_lbl_msg: "Mensaje",
-                form_opt_padrao: "Seleccione un motivo...",
-                form_btn_enviar: "Enviar Mensaje",
-                form_aviso: "Su mensaje será dirigido al correo institucional.",
-                rodape_seguir: "Siga a ABAV Nacional",
+                form_opt_padrao: "Seleccione un servicio...",
+                form_btn_enviar: "Enviar Solicitud",
+                form_aviso: "Responderemos a su mensaje pronto.",
+                rodape_seguir: "Síganos en Redes",
                 rodape_direitos: "Todos los derechos reservados.",
                 qr_titulo: "Escanee el Tarjeta",
                 qr_sub: "Apunte la cámara del celular",
                 toast_copiado: "¡Enlace copiado!",
-                modal_busca_tit: "Búsqueda de Asociados",
-                btn_nova_aba: "Abrir en nueva pestaña"
+                modal_busca_tit: "Portal Brisasol",
+                btn_nova_aba: "Abrir sitio completo"
             }
         };
 
-        // Recupera o idioma salvo no celular do usuário ou padroniza para PT
-        let currentLang = localStorage.getItem('abav_lang') || 'pt';
+        // Persistência de idioma
+        let currentLang = localStorage.getItem('brisasol_lang') || 'pt';
 
         function changeLanguage(lang) {
             triggerHaptic();
             currentLang = lang;
-            localStorage.setItem('abav_lang', lang); // Salva preferência
+            localStorage.setItem('brisasol_lang', lang);
             
-            // Atualiza botões do menu com base no idioma sem usar event.target para evitar erros na inicialização
             document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('bg-brand-orange', 'text-white', 'active');
-                btn.classList.add('bg-white/10', 'text-brand-silver');
+                btn.classList.remove('bg-brand-blue', 'text-white', 'border-transparent');
+                btn.classList.add('bg-gray-100', 'text-brand-dark', 'border-gray-200');
                 
-                if(btn.getAttribute('onclick').includes(`'${lang}'`)) {
-                    btn.classList.remove('bg-white/10', 'text-brand-silver');
-                    btn.classList.add('bg-brand-orange', 'text-white', 'active');
+                if (btn.innerText.toLowerCase() === lang) {
+                    btn.classList.remove('bg-gray-100', 'text-brand-dark', 'border-gray-200');
+                    btn.classList.add('bg-brand-blue', 'text-white', 'border-transparent');
                 }
             });
 
-            // Traduz elementos HTML
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[lang] && translations[lang][key]) {
@@ -605,16 +562,16 @@
                 }
             });
             
-            // Traduz placeholders
             const msgBox = document.getElementById('mensagem-box');
             if(msgBox) {
-                if(lang === 'en') msgBox.placeholder = "Write your message here...";
-                else if(lang === 'es') msgBox.placeholder = "Escribe tu mensaje aquí...";
-                else msgBox.placeholder = "";
-                updateDefaultMessage(); // Atualiza a mensagem da caixa se já houver algo selecionado
+                if(lang === 'en') msgBox.placeholder = "Write your request here...";
+                else if(lang === 'es') msgBox.placeholder = "Escriba su solicitud aquí...";
+                else msgBox.placeholder = "Detalhe sua viagem aqui...";
+                updateMessageText(); 
             }
         }
 
+        // --- NAVEGAÇÃO DE VIEWS ---
         function openSearchView() {
             triggerHaptic();
             const mainView = document.getElementById('main-view');
@@ -649,6 +606,30 @@
             }, 300);
         }
 
+        // --- UTILIDADES ---
+        function triggerHaptic() {
+            if (navigator.vibrate) navigator.vibrate(15);
+        }
+
+        document.querySelectorAll('.haptic-btn').forEach(btn => {
+            btn.addEventListener('click', triggerHaptic);
+        });
+
+        function initTilt() {
+            const card = document.getElementById('card-container');
+            if(card && window.innerWidth > 768) {
+                VanillaTilt.init(card, { max: 3, speed: 400, glare: false, perspective: 1000 });
+            }
+        }
+        
+        function reinitTilt(card) {
+            if(card && card.vanillaTilt) {
+                card.vanillaTilt.destroy();
+                initTilt();
+            }
+        }
+
+        // --- FORMULÁRIOS E ABAS ---
         function switchTab(tabId) {
             triggerHaptic();
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -665,96 +646,73 @@
             const select = document.getElementById('assunto-select');
             if(select) {
                 select.value = assunto;
-                updateDefaultMessage();
+                updateMessageText();
             }
         }
 
-        function openFiliacao() {
-            switchTab('fale');
-            const select = document.getElementById('assunto-select');
-            if(select) {
-                select.value = "Dúvidas sobre Filiação";
-                updateDefaultMessage();
-            }
-        }
-
-        function updateDefaultMessage() {
+        function updateMessageText() {
             const select = document.getElementById('assunto-select');
             const msgBox = document.getElementById('mensagem-box');
-            
             if(!select || !msgBox) return;
 
-            const assunto = select.value;
-            
-            const defaultMsgs = {
-                "Dúvidas sobre Filiação": {
-                    pt: "Quero filiar minha agência.",
-                    en: "I want to affiliate my agency.",
-                    es: "Quiero afiliar mi agencia."
-                },
-                "Proposta de Parceria (Fornecedores)": {
-                    pt: "Olá. Tenho uma proposta de parceria B2B.",
-                    en: "Hello. I have a B2B partnership proposal.",
-                    es: "Hola. Tengo una propuesta de alianza B2B."
-                },
-                "Convite para Eventos": {
-                    pt: "Gostaria de tratar sobre eventos e capacitação.",
-                    en: "I would like to discuss events and training.",
-                    es: "Me gustaría hablar sobre eventos y capacitación."
-                },
-                "Imprensa / Assessoria": {
-                    pt: "Gostaria de solicitar informações / assessoria de imprensa.",
-                    en: "I would like to request press/media information.",
-                    es: "Me gustaría solicitar información de prensa / medios."
-                },
-                "Institucional": {
-                    pt: "Gostaria de falar sobre representação institucional.",
-                    en: "I would like to discuss institutional representation.",
-                    es: "Me gustaría hablar sobre representación institucional."
-                },
+            const subject = select.value;
+            const msgs = {
+                "Pacotes Nacionais": { pt: "Olá! Gostaria de informações e valores sobre pacotes de excursões nacionais.", en: "Hello! I would like info and prices for national tour packages.", es: "¡Hola! Me gustaría información y precios de paquetes turísticos nacionales." },
+                "Turismo Religioso": { pt: "Gostaria de solicitar um orçamento para roteiros de turismo religioso.", en: "I would like to request a quote for religious tourism itineraries.", es: "Me gustaría solicitar un presupuesto para rutas de turismo religioso." },
+                "Receptivo e Passeios": { pt: "Gostaria de agendar um passeio, transfer ou city tour em Salvador.", en: "I want to book a tour, transfer or city tour in Salvador.", es: "Quiero reservar un paseo, traslado o city tour en Salvador." },
+                "Passagens e Hospedagem": { pt: "Preciso de consultoria para emitir passagens aéreas e reservar hotéis.", en: "I need consulting for flight tickets and hotel reservations.", es: "Necesito asesoría para boletos aéreos y reserva de hoteles." },
+                "Grupos e Fretamento": { pt: "Gostaria de orçar um pacote para um grupo ou fretamento de ônibus.", en: "I would like to quote a package for a group or bus charter.", es: "Me gustaría cotizar un paquete para un grupo o fletamento de autobús." },
                 "Outros": { pt: "", en: "", es: "" }
             };
 
-            if (defaultMsgs[assunto] !== undefined) {
-                msgBox.value = defaultMsgs[assunto][currentLang];
+            if (msgs[subject] && msgs[subject][currentLang] !== undefined) {
+                msgBox.value = msgs[subject][currentLang];
             }
         }
 
-        // Feedback Visual ao Enviar Formulário
-        function handleFormSubmit() {
-            const btn = document.getElementById('submit-btn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-envelope-open-text"></i> <span data-i18n="form_btn_enviando">Abrindo E-mail...</span>';
-            setTimeout(() => { btn.innerHTML = originalText; }, 3500);
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Impede que a página recarregue
+
+            const btnText = document.getElementById('submit-text');
+            const originalText = btnText.innerHTML;
+            
+            if(currentLang === 'pt') btnText.innerHTML = "Redirecionando...";
+            else if(currentLang === 'en') btnText.innerHTML = "Redirecting...";
+            else btnText.innerHTML = "Redirigiendo...";
+            
+            // Coleta os dados digitados pelo cliente
+            const nome = document.getElementById('form-nome').value;
+            const email = document.getElementById('form-email').value;
+            const whatsapp = document.getElementById('form-whatsapp').value;
+            const destino = document.getElementById('form-empresa').value;
+            const servico = document.getElementById('assunto-select').value;
+            const mensagem = document.getElementById('mensagem-box').value;
+
+            // Formata a mensagem para o WhatsApp com quebras de linha e negrito
+            let textoWA = `*Nova Cotação via Cartão Virtual* ✈️\n\n`;
+            textoWA += `*Nome:* ${nome}\n`;
+            textoWA += `*WhatsApp:* ${whatsapp}\n`;
+            textoWA += `*E-mail:* ${email}\n`;
+            if(destino) textoWA += `*Destino Desejado:* ${destino}\n`;
+            if(servico) textoWA += `*Serviço:* ${servico}\n\n`;
+            textoWA += `*Mensagem:*\n${mensagem}`;
+
+            // Transforma o texto em um link válido para o WhatsApp e envia para o número da Brisasol
+            const urlWhatsApp = `https://wa.me/5571993085215?text=${encodeURIComponent(textoWA)}`;
+
+            setTimeout(() => { 
+                window.open(urlWhatsApp, '_blank'); 
+                btnText.innerHTML = originalText;
+                event.target.reset(); // Limpa o formulário após o envio
+            }, 800);
         }
 
-        function triggerHaptic() {
-            if (navigator.vibrate) navigator.vibrate(15);
-        }
-
-        document.querySelectorAll('.haptic-btn').forEach(btn => {
-            btn.addEventListener('click', triggerHaptic);
-        });
-
-        function initTilt() {
-            const card = document.getElementById('card-container');
-            if(card && window.innerWidth > 768) {
-                VanillaTilt.init(card, { max: 3, speed: 400, glare: true, "max-glare": 0.1, perspective: 1000 });
-            }
-        }
-        
-        function reinitTilt(card) {
-            if(card && card.vanillaTilt) {
-                card.vanillaTilt.destroy();
-                initTilt();
-            }
-        }
-
+        // --- COMPARTILHAMENTO ---
         function shareCard() {
             if (navigator.share) {
                 navigator.share({
-                    title: 'Rogério Ribeiro - ABAV Bahia',
-                    text: 'Acesse meu cartão virtual:',
+                    title: 'Rogério Ribeiro - Brisasol Turismo',
+                    text: 'Acesse o cartão virtual da Brisasol Turismo:',
                     url: cardUrl
                 }).catch(console.error);
             } else {
@@ -775,7 +733,14 @@
             const modal = document.getElementById('qr-modal');
             const container = document.getElementById('qrcode-container');
             if (container.innerHTML === "") {
-                new QRCode(container, { text: cardUrl, width: 200, height: 200, colorDark : "#030e1a", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H });
+                new QRCode(container, { 
+                    text: cardUrl, 
+                    width: 200, 
+                    height: 200, 
+                    colorDark : "#0d64a2", /* Azul Brisasol no QR Code */
+                    colorLight : "#ffffff", 
+                    correctLevel : QRCode.CorrectLevel.H 
+                });
             }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -793,23 +758,22 @@
         }
 
         function downloadVCard() {
-            const vCardData = `BEGIN:VCARD\nVERSION:3.0\nFN:Rogério Ribeiro Pereira - Presidente | ABAV Bahia\nORG:ABAV Bahia\nTITLE:Presidente\nTEL;TYPE=WORK,VOICE:+557133340455\nTEL;TYPE=CELL,VOICE:+5571993085215\nEMAIL;TYPE=WORK:rogerio@brisasol.com.br\nEMAIL;TYPE=WORK:presidencia.ba@abav.com.br\nURL:https://abav.com.br/abav-estadual/?agencia=ABAV-BA\nADR;TYPE=WORK:;;Rua Lucaia, 65 - Rio Vermelho;Salvador;BA;41940-660;Brasil\nNOTE:Desbravando novos caminhos e fortalecendo o turismo baiano.\nEND:VCARD`;
+            const vCardData = `BEGIN:VCARD\nVERSION:3.0\nFN:Rogério Ribeiro - Diretor Executivo | Brisasol Turismo\nORG:Brisasol Turismo\nTITLE:Diretor Executivo\nTEL;TYPE=CELL,VOICE:+5571993085215\nEMAIL;TYPE=WORK:rogerio@brisasol.com.br\nEMAIL;TYPE=WORK:reservas@brisasol.com.br\nURL:https://brisasol.com.br\nNOTE:Transformando sonhos em roteiros inesquecíveis há mais de 30 anos.\nEND:VCARD`;
             const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
             const url = window.URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', 'Rogerio_Ribeiro_ABAV_BA.vcf');
+            link.setAttribute('download', 'Rogerio_Brisasol_Turismo.vcf');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             window.URL.revokeObjectURL(url);
         }
 
-        // Executado ao abrir o site
         window.onload = () => {
             initTilt();
             document.getElementById('currentYear').innerText = new Date().getFullYear();
-            changeLanguage(currentLang); // Aplica a tradução salva na inicialização sem erro
+            changeLanguage(currentLang); 
         };
     </script>
 </body>
